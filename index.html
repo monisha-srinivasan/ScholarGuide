@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScholarGuide - Find scholarships and government schemes</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Segoe UI, Arial, sans-serif; background: #f2f5fb; color: #1d2433; }
+  header { background: linear-gradient(135deg, #2b4acb, #6a3fd1); color: white; padding: 28px 20px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 32px; }
+  header p { margin: 0; opacity: .9; }
+  main { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
+  @media (max-width: 850px) { main { grid-template-columns: 1fr; } }
+  .card { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+  input, select, textarea { width: 100%; padding: 9px; border: 1px solid #c9d1e3; border-radius: 8px; font-size: 14px; }
+  textarea { resize: vertical; height: 70px; }
+  button.go { width: 100%; margin-top: 16px; padding: 12px; background: #2b4acb; color: white; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+  button.go:disabled { background: #8f9bd6; cursor: wait; }
+  .warn { font-size: 12px; color: #8a5a00; background: #fff6e0; padding: 8px; border-radius: 8px; margin-top: 12px; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .pipeline span, .chip { background: #eef1fb; border-radius: 20px; padding: 5px 11px; font-size: 12px; }
+  .chip { background: #e3f4e8; margin: 0 6px 6px 0; display: inline-block; }
+  .res { border-left: 6px solid #999; margin-bottom: 14px; }
+  .badge { display: inline-block; color: white; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .type { font-size: 12px; color: #667; margin-left: 8px; }
+  .portal { font-size: 13px; color: #2b4acb; font-weight: 600; margin: 4px 0; }
+  .res h3 { margin: 6px 0; font-size: 17px; }
+  .res p { margin: 6px 0; font-size: 14px; }
+  .apply { display: inline-block; margin: 8px 8px 0 0; padding: 8px 16px; background: #1a7f37; color: white; border-radius: 8px; text-decoration: none; font-size: 14px; }
+  .apply.alt { background: #2b4acb; }
+  details { margin-top: 10px; font-size: 13px; }
+  summary { cursor: pointer; color: #2b4acb; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  td, th { border: 1px solid #dde2ef; padding: 6px; text-align: left; vertical-align: top; }
+  .plan { white-space: pre-wrap; font-size: 14px; }
+  .err { background: #fdecec; color: #a11; padding: 12px; border-radius: 8px; }
+  .muted { color: #667; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 ScholarGuide</h1>
+  <p>AI agents that find the scholarships and government schemes you can apply for</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2 style="margin-top:0">Your details</h2>
+    <label>State</label>
+    <input id="state" placeholder="e.g. Tamil Nadu">
+    <label>Education level</label>
+    <select id="level">
+      <option>School (class 9-12)</option>
+      <option>Diploma / ITI</option>
+      <option selected>Undergraduate</option>
+      <option>Postgraduate</option>
+      <option>PhD</option>
+    </select>
+    <label>Course / field</label>
+    <input id="course" placeholder="e.g. B.E. Computer Science">
+    <label>Category</label>
+    <select id="category">
+      <option>General</option><option>OBC / BC</option><option>SC</option><option>ST</option>
+      <option>EWS</option><option>Minority</option>
+    </select>
+    <label>Gender</label>
+    <select id="gender">
+      <option>Female</option><option>Male</option><option>Other</option>
+    </select>
+    <label>Annual family income (in lakh rupees)</label>
+    <input id="income" type="number" min="0" step="0.1" placeholder="e.g. 5">
+    <label>Marks in last exam (%)</label>
+    <input id="marks" type="number" min="0" max="100" placeholder="e.g. 80">
+    <label>Anything else (optional)</label>
+    <textarea id="notes" placeholder="e.g. studied in a government school, first graduate, differently abled, GATE qualified"></textarea>
+    <button class="go" id="go">Find my schemes</button>
+    <div class="warn">Do not enter your name, Aadhaar, phone number or any private ID. Results are AI-generated, so always verify on the official portal and check deadlines before applying.</div>
+  </section>
+
+  <section>
+    <div class="card" id="out">
+      <div class="pipeline">
+        <span>1. Profiler agent</span><span>2. RAG search</span>
+        <span>3. Two judge agents</span><span>4. Verifier agent</span><span>5. Planner agent</span>
+      </div>
+      <p class="muted">Fill in your details and press <b>Find my schemes</b>. The agents will search the scheme knowledge base, check your eligibility with two different AI models, verify the answer, and build your application plan.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const labels = {
+  eligible: ["Likely eligible", "#1a7f37"],
+  maybe: ["Maybe - more info needed", "#b08800"],
+  not_eligible: ["Not eligible", "#c62828"],
+  disagree: ["AI models disagree - check manually", "#e65100"],
+  check: ["Needs manual check", "#6a1b9a"]
+};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const val = id => document.getElementById(id).value;
+
+document.getElementById("go").addEventListener("click", async () => {
+  const btn = document.getElementById("go");
+  const out = document.getElementById("out");
+  btn.disabled = true; btn.textContent = "Agents are working...";
+  out.innerHTML = '<p class="muted">Profiler, RAG, judges, verifier and planner agents are working. This can take 30-60 seconds...</p>';
+  try {
+    const res = await fetch("/api/search", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        state: val("state"), level: val("level"), course: val("course"),
+        category: val("category"), gender: val("gender"),
+        income: val("income"), marks: val("marks"), notes: val("notes")
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Something went wrong");
+    render(data);
+  } catch (e) {
+    out.innerHTML = '<div class="err">' + esc(e.message) + '</div>';
+  }
+  btn.disabled = false; btn.textContent = "Find my schemes";
+});
+
+function card(r) {
+  const l = labels[r.final] || [r.final, "#555"];
+  const m = r.ja.missing_info;
+  const miss = Array.isArray(m) ? m.join(", ") : (m || "");
+  let links = "";
+  if (r.apply_url) links += '<a class="apply" target="_blank" rel="noopener" href="' + esc(r.apply_url) + '">Apply / official portal</a>';
+  if (r.details_url) links += '<a class="apply alt" target="_blank" rel="noopener" href="' + esc(r.details_url) + '">Scheme details</a>';
+  if (!links) links = '<p class="muted">No direct link saved. Ask your college or check the department website.</p>';
+  let rows = '<tr><td>Judge A (' + esc(r.ja._model) + ')</td><td>' + esc(r.ja.verdict) + '</td><td>' + esc(r.ja.evidence) + '</td></tr>';
+  if (r.jb) rows += '<tr><td>Judge B (' + esc(r.jb._model) + ')</td><td>' + esc(r.jb.verdict) + '</td><td>' + esc(r.jb.evidence) + '</td></tr>';
+  if (r.v) rows += '<tr><td>Verifier (' + esc(r.v._model) + ')</td><td>' + esc(r.v.best_verdict) + '</td><td>' + esc(r.v.reason) + '</td></tr>';
+  return '<div class="card res" style="border-left-color:' + l[1] + '">'
+    + '<span class="badge" style="background:' + l[1] + '">' + esc(l[0]) + '</span>'
+    + '<span class="type">' + esc(r.type) + (r.full ? '' : ' - quick check') + '</span>'
+    + '<h3>' + esc(r.name) + '</h3>'
+    + '<div class="portal">Portal: ' + esc(r.portal) + '</div>'
+    + '<p>' + esc(r.text) + '</p>'
+    + (miss ? '<p><b>Still to confirm:</b> ' + esc(miss) + '</p>' : '')
+    + '<p class="muted">Deadlines change every year. Confirm the last date on the portal.</p>'
+    + links
+    + '<details><summary>How the agents decided</summary><table>'
+    + '<tr><th>Agent (model)</th><th>Verdict</th><th>Evidence / reason</th></tr>' + rows
+    + '</table></details></div>';
+}
+
+function render(d) {
+  const good = d.results.filter(r => r.final !== "not_eligible");
+  const bad = d.results.filter(r => r.final === "not_eligible");
+  const portals = [...new Set(good.map(r => r.portal).filter(Boolean))];
+  let html = '<h2 style="margin-top:0">' + good.length + ' scheme(s) may apply to you</h2>';
+  html += '<p class="muted"><b>Profile understood by ' + esc(d.profile_model) + ':</b> ' + esc(JSON.stringify(d.profile)) + '</p>';
+  if (portals.length) {
+    html += '<p><b>Portals to visit:</b><br>' + portals.map(p => '<span class="chip">' + esc(p) + '</span>').join("") + '</p>';
+  }
+  html += good.map(card).join("");
+  if (bad.length) {
+    html += '<details class="card"><summary>Schemes that probably do not match (' + bad.length + ')</summary>'
+          + bad.map(card).join("") + '</details>';
+  }
+  html += '<div class="card"><h3 style="margin-top:0">Your application plan <span class="type">by ' + esc(d.plan_model) + '</span></h3>'
+        + '<div class="plan">' + esc(d.plan) + '</div></div>';
+  document.getElementById("out").outerHTML = '<div id="out">' + html + '</div>';
+}
+</script>
+</body>
+</html>

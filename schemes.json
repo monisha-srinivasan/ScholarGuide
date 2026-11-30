@@ -1,0 +1,110 @@
+[
+  {
+    "id": "S1",
+    "name": "PM-USP Central Sector Scheme of Scholarship for College and University Students (CSSS)",
+    "type": "Scholarship",
+    "portal": "National Scholarship Portal (NSP)",
+    "text": "Merit-cum-means scholarship for regular (not distance) college and university students who scored above the 80th percentile of successful candidates in their stream in the Class 12 board exam. Family income up to 4.5 lakh rupees per year. Benefit is about 12000 rupees per year for the first three years of graduation. Rules about holding other scholarships changed from 2026-27 (one merit-based plus welfare-based schemes may be combined), so check the portal. Apply on NSP.",
+    "apply_url": "https://scholarships.gov.in",
+    "details_url": "https://myscheme.gov.in/schemes/csss-cus"
+  },
+  {
+    "id": "S2",
+    "name": "AICTE Pragati Scholarship for Girl Students (Technical Degree)",
+    "type": "Scholarship",
+    "portal": "National Scholarship Portal (NSP) / AICTE",
+    "text": "For girl students admitted to the first year of a technical degree course, or second year through lateral entry, in an AICTE-approved institution. Family income from all sources up to 8 lakh rupees per year. Maximum two girl children per family. Benefit about 50000 rupees per year for tuition and study expenses. Income certificate required. Check whether you already hold another scholarship. Apply on NSP.",
+    "apply_url": "https://scholarships.gov.in",
+    "details_url": "https://www.myscheme.gov.in/schemes/psgs-deg"
+  },
+  {
+    "id": "S3",
+    "name": "AICTE Saksham Scholarship for Specially Abled Students",
+    "type": "Scholarship",
+    "portal": "National Scholarship Portal (NSP) / AICTE",
+    "text": "For specially abled students with 40 percent or more disability admitted to the first year of a degree or diploma technical course in an AICTE-approved institution, with family income up to 8 lakh rupees per year. Benefit about 50000 rupees per year. Apply on NSP.",
+    "apply_url": "https://scholarships.gov.in",
+    "details_url": ""
+  },
+  {
+    "id": "S4",
+    "name": "Tamil Nadu Pudhumai Penn Scheme (Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme)",
+    "type": "Government scheme",
+    "portal": "Tamil Nadu Social Welfare Department",
+    "text": "For girl students who live in Tamil Nadu and studied Class 6 to 12 in government schools (or government-aided Tamil-medium schools). Gives 1000 rupees per month until they complete a UG degree, diploma, ITI or other recognised course. No family income limit is reported. Application is made through the college, which uses the state portal.",
+    "apply_url": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn",
+    "details_url": "https://myscheme.gov.in/schemes/pudhumai-penn-scheme"
+  },
+  {
+    "id": "S5",
+    "name": "Tamil Nadu Tamil Pudhalvan Scheme",
+    "type": "Government scheme",
+    "portal": "Tamil Nadu Government (via college)",
+    "text": "For boys who live in Tamil Nadu and studied Class 6 to 12 in government schools (or government-aided Tamil-medium schools) and now study B.Tech, B.A., B.Sc. or B.Com. Gives 1000 rupees per month. No family income limit is reported. Application is handled through the college.",
+    "apply_url": "",
+    "details_url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-tamil-nadu/tamizh-pudhalvan-scheme?lgn=en"
+  },
+  {
+    "id": "S6",
+    "name": "Tamil Nadu SC/ST and SCC State Government Scholarship",
+    "type": "Scholarship",
+    "portal": "Tamil Nadu State Scholarship (via college)",
+    "text": "For SC, ST and SCC category students in Tamil Nadu with family annual income below 2.5 lakh rupees. Approximate benefit 18000 rupees per year for day scholars and 25000 rupees per year for hostellers. Details listed by a Tamil Nadu government college; confirm on the official state portal.",
+    "apply_url": "",
+    "details_url": "https://gcesalem.edu.in/scholarship-details"
+  },
+  {
+    "id": "S7",
+    "name": "AICTE PG Scholarship for GATE-qualified students (verify exact scheme name)",
+    "type": "Scholarship",
+    "portal": "AICTE / college",
+    "text": "Merit-based scholarship for postgraduate students in technical courses who have cleared the GATE exam. Benefit about 12400 rupees per month. Confirm eligibility and the exact scheme name on the AICTE website.",
+    "apply_url": "",
+    "details_url": "https://gcesalem.edu.in/scholarship-details"
+  },
+  {
+    "id": "S8",
+    "name": "Tamil Nadu Post Graduate Assistantship for M.E. students",
+    "type": "Government scheme",
+    "portal": "Tamil Nadu State (via college)",
+    "text": "For M.E. students who cleared the TANCET exam on merit. Benefit about 6000 rupees per month. Confirm on the official Tamil Nadu technical education website.",
+    "apply_url": "",
+    "details_url": "https://gcesalem.edu.in/scholarship-details"
+  },
+  {
+    "id": "S9",
+    "name": "National Means-cum-Merit Scholarship Scheme (NMMSS) for school students",
+    "type": "Scholarship",
+    "portal": "National Scholarship Portal (NSP)",
+    "text": "Scholarship for Class 9 students applied for through NSP, aimed at preventing dropouts after Class 8. The 2026-27 window was reported to close on 31 August. Exact income limit and selection test rules were not verified; check the portal.",
+    "apply_url": "https://scholarships.gov.in",
+    "details_url": "https://www.business-standard.com/education/news/nmmss-scholarship-2026-27-registration-starts-know-eligibility-more-nc-126080700851_1.html"
+  },
+  {
+    "id": "S10",
+    "name": "PM Vidyalaxmi Education Loan Scheme",
+    "type": "Education loan",
+    "portal": "PM Vidyalaxmi Portal",
+    "text": "For students who get admission to top-ranked higher education institutions. Collateral-free education loan up to 10 lakh rupees with interest subsidy. This is a loan, not a scholarship. Applied for on its own portal, not on NSP.",
+    "apply_url": "https://pmvidyalaxmi.co.in",
+    "details_url": ""
+  },
+  {
+    "id": "S11",
+    "name": "Kerala State Scholarship Portal (Directorate of Collegiate Education)",
+    "type": "State portal",
+    "portal": "Kerala DCE Scholarship Portal",
+    "text": "State scholarship portal for students of Kerala in higher education. Individual scheme rules, income limits and dates are listed on the portal; check which schemes match your course and category.",
+    "apply_url": "https://dcescholarship.kerala.gov.in",
+    "details_url": ""
+  },
+  {
+    "id": "S12",
+    "name": "Punjab Dr. Ambedkar Scholarship Portal",
+    "type": "State portal",
+    "portal": "Punjab Scholarship Portal",
+    "text": "State scholarship portal for students of Punjab. Individual scheme rules, category and income limits are listed on the portal; check which schemes match your course and category.",
+    "apply_url": "https://scholarships.punjab.gov.in",
+    "details_url": ""
+  }
+]
